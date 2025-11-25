@@ -1,0 +1,201 @@
+/* IMPORT FONT POPPINS */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- GLOBAL VARIABLES (SOFT THEME) --- */
+:root {
+    --primary-color: #4318FF; 
+    --primary-dark: #2B3674;
+    --primary-light: #E9EDF7; 
+    --secondary-color: #FFB547; 
+    --success-color: #05CD99;
+    --bg-body: #F4F7FE; 
+    --bg-card: #FFFFFF;
+    --text-main: #2B3674;
+    --text-secondary: #707EAE;
+    --card-radius: 20px;
+    --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+    --input-bg: #F9F9F9;
+}
+
+body {
+    background-color: var(--bg-body);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    margin: 0; padding: 0; overflow-x: hidden;
+}
+
+/* --- CONTAINER UTAMA --- */
+.dashboard-wrapper {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+/* --- NAVBAR --- */
+.navbar-modern {
+    background: transparent;
+    padding: 20px 0 30px 0;
+}
+.navbar-brand-text {
+    font-weight: 700; font-size: 2rem; color: #2352B2 !important;
+    display: flex; align-items: center; letter-spacing: -0.5px; align-content: flex-start;
+}
+.nav-link-modern {
+    color: var(--text-secondary) !important; font-weight: 500; margin: 0 15px; transition: 0.3s; font-size: large; align-items: center;
+}
+.nav-link-modern:hover, .nav-link-modern.active {
+    color: var(--primary-color) !important; font-weight: 700;
+}
+
+/* --- LAYOUT SYSTEMS (PERBAIKAN UTAMA) --- */
+
+/* 1. Dashboard Grid (2 Kolom: Main & Sidebar) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 3fr 1.2fr; /* Kiri lebih lebar */
+    gap: 30px;
+    align-items: start;
+}
+
+/* 2. Profile Grid (2 Kolom: Sidebar Profil & Main Content) */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Kiri tetap 350px, Kanan sisa */
+    gap: 30px;
+    align-items: start;
+}
+
+/* 3. My Project Grid (2 Kolom untuk Form) */
+.project-form-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Form Buat lebih lebar dari Join */
+    gap: 30px;
+    align-items: stretch; /* Tinggi sama */
+    margin-bottom: 40px;
+}
+
+/* 4. Project List Grid (Kartu-kartu Proyek) */
+.project-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* 5. Kanban Board (3 Kolom Sejajar) */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Kolom dengan lebar sama */
+    gap: 25px;
+    align-items: start;
+}
+
+/* --- COMPONENTS --- */
+
+/* Cards */
+.card-modern {
+    background: var(--bg-card);
+    border-radius: var(--card-radius);
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    border: none;
+    height: 100%;
+}
+
+/* Hero Card */
+.hero-card {
+    background: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);
+    color: white;
+    border-radius: var(--card-radius);
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0px 18px 40px rgba(67, 24, 255, 0.2);
+}
+.hero-title { font-size: 3rem; font-weight: 700; margin: 10px 0; line-height: 1.2;}
+
+/* Bottom Grid di Dashboard (Poin & Active Project) */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+/* Elements */
+.points-value { font-size: 3.5rem; font-weight: 700; color: var(--primary-color); line-height: 1; margin: 15px 0; }
+.card-label { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 15px; }
+
+.btn-view-more {
+    background: var(--primary-light); color: var(--primary-color);
+    font-weight: 600; padding: 12px; border-radius: 12px; text-decoration: none;
+    display: block; text-align: center; transition: 0.3s;
+}
+.btn-view-more:hover { background: #dce4f9; color: var(--primary-dark); }
+
+/* Project Circles */
+.projects-container { display: flex; justify-content: space-around; padding: 15px 0; }
+.circle-placeholder {
+    width: 60px; height: 60px; border-radius: 50%; background: var(--bg-body);
+    margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: var(--primary-color);
+}
+.circle-1 { color: #4318FF; background: #F4F7FE; }
+.circle-2 { color: #05CD99; background: #F4F7FE; }
+.circle-3 { color: #FFB547; background: #F4F7FE; }
+
+/* Sidebar Feed */
+.feed-item { display: flex; gap: 15px; margin-bottom: 20px; }
+.feed-icon {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--primary-light);
+    color: var(--primary-color); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+}
+
+/* Form Controls */
+.form-control-modern {
+    background: var(--input-bg); border: 1px solid transparent;
+    padding: 12px 15px; border-radius: 12px; font-size: 0.95rem; color: var(--primary-dark);
+}
+.form-control-modern:focus { background: #fff; border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1); }
+.btn-primary-modern {
+    background: var(--primary-color); color: white; padding: 12px 24px;
+    border-radius: 12px; font-weight: 600; border: none; transition: 0.2s;
+}
+.btn-primary-modern:hover { background: #3311CC; transform: translateY(-2px); }
+
+/* Reward Card */
+.reward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+.reward-card {
+    background: white; border-radius: var(--card-radius); overflow: hidden;
+    box-shadow: var(--card-shadow); transition: transform 0.2s; display: flex; flex-direction: column;
+}
+.reward-card:hover { transform: translateY(-5px); }
+.reward-img { width: 100%; height: 160px; object-fit: cover; }
+.reward-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+
+/* AUTH PAGES (Login/Register) */
+body.auth-body { background-color: var(--bg-body); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.auth-wrapper { background: #FFFFFF; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.05); padding: 50px; width: 100%; max-width: 1100px; display: flex; gap: 50px; }
+.auth-left { flex: 1; padding-right: 20px; }
+.auth-right { flex: 0.8; }
+.auth-row { display: flex; width: 100%; align-items: center; }
+.btn-auth-modern { background: var(--primary-color); color: white; padding: 15px; border-radius: 15px; font-weight: 600; width: 100%; border: none; }
+
+
+/* UTILS */
+.text-primary-kolabo { color: var(--primary-color) !important; }
+.text-warning-kolabo { color: var(--secondary-color) !important; }
+
+/* --- RESPONSIF --- */
+/* Hanya stack ke bawah jika layar SANGAT kecil (Tablet Portrait / Mobile) */
+@media (max-width: 991px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .bottom-grid { grid-template-columns: 1fr; }
+    .profile-layout { grid-template-columns: 1fr; }
+    .project-form-grid { grid-template-columns: 1fr; }
+    .kanban-board { grid-template-columns: 1fr; }
+    .auth-wrapper { flex-direction: column; text-align: center; }
+    .auth-row { flex-direction: column; }
+}
